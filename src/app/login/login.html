@@ -1,0 +1,17 @@
+<!-- BASELINE FLAWS: placeholder-only inputs (no labels), h3 used as the page
+     heading, error shown by color only, submit is a div (Enter key does nothing),
+     password field is type="text". -->
+<div class="card narrow">
+  <h3>Welcome back</h3>
+
+  <input #email class="field" type="text" placeholder="Email" />
+  <input #pass class="field" type="text" placeholder="Password" />
+
+  @if (error()) {
+    <div class="red-text">!</div>
+  }
+
+  <div class="btn" (click)="signIn(email.value, pass.value)">Sign in</div>
+
+  <div class="muted">Forgot password?</div>
+</div>

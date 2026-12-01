@@ -1,0 +1,23 @@
+<!-- BASELINE FLAWS: no label on the select, placeholder-only inputs, invalid
+     state shown only by a red border (no text, no aria-invalid), submit is a
+     div, toast is not announced to screen readers and vanishes on a timer. -->
+<h1>Transfer money</h1>
+
+<div class="card narrow">
+  <select class="field" [formControl]="form.controls.from">
+    <option value="chk">Everyday Checking</option>
+    <option value="sav">Rainy Day Savings</option>
+  </select>
+
+  <input class="field" [class.invalid]="form.controls.to.invalid && form.controls.to.touched"
+         [formControl]="form.controls.to" placeholder="To account number" />
+
+  <input class="field" [class.invalid]="form.controls.amount.invalid && form.controls.amount.touched"
+         [formControl]="form.controls.amount" placeholder="Amount" />
+
+  <div class="btn" (click)="submit()">Send</div>
+</div>
+
+@if (toast()) {
+  <div class="toast">{{ toast() }}</div>
+}
