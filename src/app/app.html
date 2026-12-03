@@ -1,24 +1,28 @@
-<!-- BASELINE FLAWS: no <header>/<nav>/<main> landmarks, no skip link,
-     clickable divs instead of links/buttons, unlabeled icon buttons. -->
-<div class="topbar">
-  <div class="logo">Openbook</div>
+<!-- POST 2 FIXES: skip link, header/nav/main landmarks, real links for
+     navigation, named icon buttons, decorative SVGs hidden from screen readers.
+     Still broken on purpose: focus outline (Post 4), contrast (Post 8). -->
+<a class="skip-link" href="#main" (click)="skipToMain($event, main)">Skip to main content</a>
 
-  <div class="nav">
-    <div class="nav-item" (click)="go('/accounts')">Accounts</div>
-    <div class="nav-item" (click)="go('/transfer')">Transfer</div>
-    <div class="nav-item" (click)="go('/login')">Sign out</div>
-  </div>
+<header class="topbar">
+  <span class="logo">Openbook</span>
+
+  <nav class="nav" aria-label="Main">
+    <a class="nav-item" routerLink="/accounts" routerLinkActive="active" ariaCurrentWhenActive="page">Accounts</a>
+    <a class="nav-item" routerLink="/transfer" routerLinkActive="active" ariaCurrentWhenActive="page">Transfer</a>
+    <a class="nav-item" routerLink="/login">Sign out</a>
+  </nav>
 
   <div class="actions">
-    <button class="icon-btn" (click)="go('/accounts')">
-      <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v4l-2 3h16l-2-3V8a6 6 0 0 0-6-6zm-2 18a2 2 0 0 0 4 0z"/></svg>
+    <!-- Placeholder: wired up in a later post (notifications and settings dialog). -->
+    <button type="button" class="icon-btn" aria-label="Notifications">
+      <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v4l-2 3h16l-2-3V8a6 6 0 0 0-6-6zm-2 18a2 2 0 0 0 4 0z"/></svg>
     </button>
-    <button class="icon-btn" (click)="go('/login')">
-      <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 5v-2l-2.1-.4a7 7 0 0 0-.8-1.9l1.2-1.8-1.4-1.4-1.8 1.2a7 7 0 0 0-1.9-.8L13 3h-2l-.4 2.1a7 7 0 0 0-1.9.8L6.9 4.7 5.5 6.1l1.2 1.8a7 7 0 0 0-.8 1.9L3.8 11v2l2.1.4c.2.7.5 1.3.8 1.9l-1.2 1.8 1.4 1.4 1.8-1.2c.6.3 1.2.6 1.9.8L11 21h2l.4-2.1c.7-.2 1.3-.5 1.9-.8l1.8 1.2 1.4-1.4-1.2-1.8c.3-.6.6-1.2.8-1.9z"/></svg>
+    <button type="button" class="icon-btn" aria-label="Settings">
+      <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 5v-2l-2.1-.4a7 7 0 0 0-.8-1.9l1.2-1.8-1.4-1.4-1.8 1.2a7 7 0 0 0-1.9-.8L13 3h-2l-.4 2.1a7 7 0 0 0-1.9.8L6.9 4.7 5.5 6.1l1.2 1.8a7 7 0 0 0-.8 1.9L3.8 11v2l2.1.4c.2.7.5 1.3.8 1.9l-1.2 1.8 1.4 1.4 1.8-1.2c.6.3 1.2.6 1.9.8L11 21h2l.4-2.1c.7-.2 1.3-.5 1.9-.8l1.8 1.2 1.4-1.4-1.2-1.8c.3-.6.6-1.2.8-1.9z"/></svg>
     </button>
   </div>
-</div>
+</header>
 
-<div class="content">
+<main #main id="main" class="content" tabindex="-1">
   <router-outlet />
-</div>
+</main>

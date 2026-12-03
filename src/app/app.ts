@@ -1,14 +1,16 @@
-import { Component, inject } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
 })
 export class App {
-  private router = inject(Router);
-  go(path: string) {
-    this.router.navigateByUrl(path);
+  // The skip link's href="#main" would resolve against <base href="/"> and
+  // trigger a route change, so we move focus to <main> ourselves instead.
+  skipToMain(event: Event, target: HTMLElement) {
+    event.preventDefault();
+    target.focus();
   }
 }

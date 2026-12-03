@@ -1,19 +1,19 @@
-<!-- BASELINE FLAWS: heading levels skip (h1 -> h4), table built from divs (no
-     table semantics), sortable header is a div with no keyboard access or
-     aria-sort, amounts distinguished by color only, low-contrast helper text. -->
+<!-- POST 2: heading order fixed (h1, then h2s). STILL BROKEN: table built from
+     divs (no table semantics), sortable header is a div with no keyboard access
+     or aria-sort, amounts distinguished by color only, low-contrast helper text. -->
 <h1>Accounts</h1>
 
 <div class="row">
   @for (a of accounts; track a.id) {
     <div class="card">
-      <h4>{{ a.name }}</h4>
+      <h2>{{ a.name }}</h2>
       <div class="big">{{ a.balance | currency }}</div>
       <div class="muted">Available balance</div>
     </div>
   }
 </div>
 
-<h4>Recent transactions</h4>
+<h2>Recent transactions</h2>
 
 <div class="grid">
   <div class="grid-row grid-head">

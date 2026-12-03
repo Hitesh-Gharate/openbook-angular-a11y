@@ -23,5 +23,10 @@ WCAG references are for orientation only. Verify each against the current WCAG t
 | A16 | accounts.html | Credits/debits shown by color only | 1.4.1 | 7 |
 | A17 | styles.scss | Low-contrast text (.muted, .nav-item, placeholders, icons) | 1.4.3, 1.4.11 | 8 |
 | A18 | styles.scss | No reduced-motion handling; fixed px sizing (check zoom/reflow) | 1.4.4, 1.4.10 | 8 |
+| A19 | index.html | `<html>` has no `lang` attribute | 3.1.1 | 2 |
 
-Paste your own axe results below after you run the audit.
+## Status
+
+- **Fixed in Post 2 (tag `post-02-after`):** A01, A02, A03, A04, A05, A19.
+- Remaining items are fixed in the posts named in the table above.
+- Note: the bell and gear buttons are now named but have no behavior yet. They are placeholders until a later post.
